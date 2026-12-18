@@ -147,6 +147,7 @@ export const RepoShowcaseItemSchema = z.object({
   demoUrl: z.string().url().or(z.literal('')).optional().default(''),
   thumbnail: z.string().optional().default(''),
   featured: z.boolean().default(true),
+  isPrivate: z.boolean().optional().default(false),
 });
 
 export const RepoShowcaseListSchema = z.array(RepoShowcaseItemSchema);
