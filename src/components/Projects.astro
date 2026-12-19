@@ -122,16 +122,16 @@ const totalCountLabel = padTwo(featuredProjects.length);
         </p>
       </div>
 
-      <div data-motion="subheading" data-motion-delay="2" class="flex flex-wrap items-center gap-1 rounded-xl border border-[#263653] bg-[#07132B]/75 p-1">
+      <div data-motion="subheading" data-motion-delay="2" class="flex max-w-xl flex-wrap items-center gap-1.5 lg:justify-end">
         {
           categories.map((cat, idx) => (
             <button
               type="button"
               data-project-cat={cat}
-              class={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              class={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-medium transition-all duration-300 active:scale-95 whitespace-nowrap shrink-0 cursor-pointer ${
                 idx === 0
-                  ? 'bg-[#176BFF] text-[#F5F7FF]'
-                  : 'text-[#9DAAC4] hover:text-[#F5F7FF]'
+                  ? 'border-[#176BFF] bg-[#176BFF] text-[#F5F7FF] shadow-[0_0_16px_-4px_rgba(23,107,255,0.7)]'
+                  : 'border-[#263653]/80 bg-[#07132B]/75 text-[#9DAAC4] hover:border-[#16D9F7]/50 hover:text-[#F5F7FF]'
               }`}
             >
               {cat === 'semua' ? 'Semua' : cat}
@@ -157,7 +157,7 @@ const totalCountLabel = padTwo(featuredProjects.length);
               data-project-index={index}
               data-project-category={project.category}
               style={`--sticky-top: ${stickyTopPx}px; z-index: ${index + 1};`}
-              class="project-stack-card grid grid-cols-1 items-start gap-8 rounded-3xl border border-[#263653] bg-[#060E26]/95 p-5 shadow-[0_-22px_54px_-18px_rgba(3,7,25,0.98),0_26px_64px_-24px_rgba(23,107,255,0.28)] backdrop-blur-xl transition-[transform,opacity,filter] duration-300 ease-out will-change-transform sm:p-7 lg:sticky lg:top-[var(--sticky-top)] lg:grid-cols-12 lg:gap-12 lg:p-9"
+              class="project-stack-card grid grid-cols-1 items-start gap-8 rounded-3xl border border-[#263653] bg-[#060E26]/95 p-5 shadow-[0_-22px_54px_-18px_rgba(3,7,25,0.98),0_26px_64px_-24px_rgba(23,107,255,0.28)] backdrop-blur-xl transition-colors duration-300 will-change-transform sm:p-7 lg:sticky lg:top-[var(--sticky-top)] lg:grid-cols-12 lg:gap-12 lg:p-9"
             >
               <!-- Left: Multi-Image Project Gallery with Glowing Cyan Corner Brackets & Captions -->
               <div class="lg:col-span-6" data-gallery-root={project.id} data-gallery-count={gallery.length}>
@@ -522,24 +522,30 @@ const totalCountLabel = padTwo(featuredProjects.length);
                       data-fan-tx={tx}
                       data-fan-ty={ty}
                       style={`transform: translateX(${tx}px) translateY(${ty}px) rotate(${rot}deg); z-index: ${10 + fIdx};`}
-                      class="absolute bottom-3 h-44 w-32 overflow-hidden rounded-2xl border border-[#16D9F7]/45 bg-[#07132B] shadow-[0_18px_36px_-14px_rgba(3,7,25,0.95)] transition-all duration-700 ease-out sm:h-56 sm:w-40"
+                      class="absolute bottom-3 flex h-44 w-32 flex-col overflow-hidden rounded-2xl border border-[#16D9F7]/45 bg-[#07132B] p-2 shadow-[0_18px_36px_-14px_rgba(3,7,25,0.95)] transition-all duration-700 ease-out sm:h-56 sm:w-40 sm:p-2.5"
                     >
-                      <img
-                        src={normalizeMediaUrl(frame.image)}
-                        alt={frame.title}
-                        referrerpolicy="no-referrer"
-                        loading="lazy"
-                        class="h-full w-full object-cover"
-                      />
-                      <div
-                        aria-hidden="true"
-                        class="absolute inset-0 bg-gradient-to-b from-[#030719]/85 via-transparent to-[#030719]/60"
-                      />
-                      <!-- Top badge only so bottom never collides with folder lip -->
-                      <div class="absolute inset-x-2.5 top-2.5">
-                        <span class="inline-block rounded bg-[#030719]/75 px-1.5 py-0.5 font-mono text-[8px] font-semibold text-[#16D9F7] backdrop-blur-sm">
-                          {frame.number} · {frame.tag.split('·')[0].trim()}
+                      <!-- Editorial Bold Headline Header -->
+                      <div class="mb-2 shrink-0 px-0.5">
+                        <span class="block font-mono text-[8px] font-semibold tracking-widest text-[#16D9F7]/80 sm:text-[9px]">
+                          {frame.number}
                         </span>
+                        <h4 class="mt-0.5 line-clamp-2 font-display text-[11px] font-extrabold uppercase leading-[1.08] tracking-tight text-[#F5F7FF] sm:text-[13px]">
+                          {frame.tag.split('·')[0].trim()}
+                        </h4>
+                      </div>
+                      <!-- Visual Preview Frame -->
+                      <div class="relative min-h-0 flex-1 overflow-hidden rounded-xl border border-[#16D9F7]/20 bg-[#030719]">
+                        <img
+                          src={normalizeMediaUrl(frame.image)}
+                          alt={frame.title}
+                          referrerpolicy="no-referrer"
+                          loading="lazy"
+                          class="h-full w-full object-cover"
+                        />
+                        <div
+                          aria-hidden="true"
+                          class="absolute inset-0 bg-gradient-to-t from-[#030719]/50 via-transparent to-transparent"
+                        />
                       </div>
                     </div>
                   );
@@ -549,9 +555,10 @@ const totalCountLabel = padTwo(featuredProjects.length);
               <!-- Translucent Frosted Glass Folder Front Lip (z-30 always above fanned cards) -->
               <div class="relative z-30 -mt-12">
                 <!-- Folder Tab -->
-                <div class="h-7 w-40 rounded-t-2xl border border-b-0 border-[#16D9F7]/45 bg-[#081736]/92 px-4 pt-2 backdrop-blur-xl sm:w-48">
-                  <span class="font-mono text-[10px] font-semibold tracking-wider text-[#16D9F7]">
-                    {socialMedia.frames.length} FRAME · KARYA
+                <div class="inline-flex h-8 items-center gap-2 rounded-t-2xl border border-b-0 border-[#16D9F7]/45 bg-[#081736]/92 px-4 backdrop-blur-xl sm:px-5">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#16D9F7] shadow-[0_0_8px_#16D9F7]" aria-hidden="true"></span>
+                  <span class="font-display text-[11px] font-bold uppercase tracking-[0.14em] text-[#E6F9FF]">
+                    {(socialMedia.collageItems?.length || socialMedia.frames.length)} Karya Pilihan
                   </span>
                 </div>
                 <!-- Folder Body -->
@@ -828,19 +835,59 @@ const totalCountLabel = padTwo(featuredProjects.length);
     document.querySelectorAll<HTMLElement>('[data-project-card]')
   );
 
+  const projectsStackEl = document.getElementById('projects-stack');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let filterTransitionTimer: number | undefined;
+  let activeCat = 'semua';
+
   projectCatBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const cat = btn.dataset.projectCat ?? 'semua';
+      if (cat === activeCat) return;
+      activeCat = cat;
       projectCatBtns.forEach((b) => {
         const active = (b.dataset.projectCat ?? '') === cat;
         b.classList.toggle('bg-[#176BFF]', active);
+        b.classList.toggle('border-[#176BFF]', active);
         b.classList.toggle('text-[#F5F7FF]', active);
+        b.classList.toggle('shadow-[0_0_16px_-4px_rgba(23,107,255,0.7)]', active);
+        b.classList.toggle('bg-[#07132B]/75', !active);
+        b.classList.toggle('border-[#263653]/80', !active);
         b.classList.toggle('text-[#9DAAC4]', !active);
       });
-      projectCards.forEach((card) => {
-        const match = cat === 'semua' || card.dataset.projectCategory === cat;
-        card.classList.toggle('hidden', !match);
-      });
+
+      if (filterTransitionTimer) {
+        window.clearTimeout(filterTransitionTimer);
+      }
+
+      if (prefersReducedMotion || !projectsStackEl) {
+        projectCards.forEach((card) => {
+          const match = cat === 'semua' || card.dataset.projectCategory === cat;
+          card.classList.toggle('hidden', !match);
+        });
+        window.dispatchEvent(new CustomEvent('projects:filtered'));
+        return;
+      }
+
+      projectsStackEl.style.transition =
+        'opacity 280ms cubic-bezier(0.4, 0, 0.2, 1), transform 280ms cubic-bezier(0.4, 0, 0.2, 1)';
+      projectsStackEl.style.opacity = '0';
+      projectsStackEl.style.transform = 'translateY(10px)';
+
+      filterTransitionTimer = window.setTimeout(() => {
+        projectCards.forEach((card) => {
+          const match = cat === 'semua' || card.dataset.projectCategory === cat;
+          card.classList.toggle('hidden', !match);
+        });
+        window.dispatchEvent(new CustomEvent('projects:filtered'));
+
+        projectsStackEl.style.transition =
+          'opacity 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1)';
+        window.requestAnimationFrame(() => {
+          projectsStackEl.style.opacity = '1';
+          projectsStackEl.style.transform = 'translateY(0)';
+        });
+      }, 260);
     });
   });
 
@@ -967,7 +1014,6 @@ const totalCountLabel = padTwo(featuredProjects.length);
       });
     });
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let autoSlideTimer: number | undefined;
     let isPaused = false;
 
@@ -1012,10 +1058,9 @@ const totalCountLabel = padTwo(featuredProjects.length);
   const stackCards = Array.from(
     document.querySelectorAll<HTMLElement>('.project-stack-card')
   );
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const updateStackDepth = () => {
-    if (prefersReduced || window.innerWidth < 1024) {
+    if (prefersReducedMotion || window.innerWidth < 1024) {
       stackCards.forEach((card) => {
         card.style.transform = '';
         card.style.opacity = '';
@@ -1066,8 +1111,6 @@ const totalCountLabel = padTwo(featuredProjects.length);
     { passive: true }
   );
   window.addEventListener('resize', updateStackDepth, { passive: true });
-  projectCatBtns.forEach((btn) => {
-    btn.addEventListener('click', () => window.requestAnimationFrame(updateStackDepth));
-  });
+  window.addEventListener('projects:filtered', () => window.requestAnimationFrame(updateStackDepth));
   updateStackDepth();
 </script>

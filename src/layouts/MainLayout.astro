@@ -76,7 +76,7 @@ const personSchema = {
           BLUE//SHIFT TRANSITION
         </span>
         <p id="curtain-frame-label" class="font-display text-2xl font-bold tracking-tight text-[#F5F7FF] sm:text-3xl">
-          MEMBUKA FRAME
+          MENUJU BAGIAN
         </p>
       </div>
     </div>
@@ -188,7 +188,12 @@ const personSchema = {
         '#kontak': '06 // KONTAK',
       };
 
-      let isTransitioning = false;
+      let curtainTimers: number[] = [];
+      const clearCurtainTimers = () => {
+        curtainTimers.forEach((t) => window.clearTimeout(t));
+        curtainTimers = [];
+      };
+
       document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
         link.addEventListener('click', (e) => {
           const hash = link.getAttribute('href') || '';
@@ -197,32 +202,37 @@ const personSchema = {
           if (!targetEl || !curtain || prefersReducedMotion) return;
 
           e.preventDefault();
-          if (isTransitioning) return;
-          isTransitioning = true;
+          clearCurtainTimers();
 
           if (curtainLabel) {
             curtainLabel.textContent = frameNames[hash] || hash.replace('#', '').toUpperCase();
           }
 
+          curtain.style.transition = '';
           curtain.classList.remove('is-leaving');
           curtain.classList.add('is-entering');
 
-          window.setTimeout(() => {
+          const t1 = window.setTimeout(() => {
             targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
             history.replaceState(null, '', hash);
             // Ensure target section is immediately visible
             targetEl.classList.add('is-visible');
 
-            window.setTimeout(() => {
+            const t2 = window.setTimeout(() => {
               curtain.classList.remove('is-entering');
               curtain.classList.add('is-leaving');
 
-              window.setTimeout(() => {
+              const t3 = window.setTimeout(() => {
+                curtain.style.transition = 'none';
                 curtain.classList.remove('is-leaving');
-                isTransitioning = false;
-              }, 340);
-            }, 80);
-          }, 260);
+                void curtain.offsetHeight;
+                curtain.style.transition = '';
+              }, 290);
+              curtainTimers.push(t3);
+            }, 60);
+            curtainTimers.push(t2);
+          }, 220);
+          curtainTimers.push(t1);
         });
       });
     </script>
