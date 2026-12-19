@@ -95,7 +95,6 @@ Halaman khusus [`/karya-sosial-media`](./src/pages/karya-sosial-media.astro) men
 ## Kontak
 
 - **Email:** [osiverbwi@gmail.com](mailto:osiverbwi@gmail.com)
-- **Telepon / WhatsApp:** +62 851-3326-3704
 - **Lokasi:** Banyuwangi, Jawa Timur, Indonesia
 - **LinkedIn:** [linkedin.com/in/halimik](https://www.linkedin.com/in/halimik)
 - **Dribbble:** [dribbble.com/osiverbwi](https://dribbble.com/osiverbwi)
