@@ -82,5 +82,42 @@
     "KarirNex",
     "MySkill",
     "Creative SID Academy"
+  ],
+  "operationalContributions": [
+    {
+      "id": "sop-cs-2024",
+      "title": "Restrukturisasi Pelaporan & SOP Customer Service",
+      "year": "2024",
+      "organization": "PT Internusa Duta Makmur (IDNET)",
+      "description": "Memprakarsai restrukturisasi sistem pelaporan, penyusunan Standar Operasional Prosedur (SOP) Customer Service, dan standardisasi verifikasi konfigurasi aktivasi pelanggan baru."
+    },
+    {
+      "id": "jartaplok-2024",
+      "title": "Koordinasi Kesiapan Teknis Tim IDNET — JARTAPLOK",
+      "year": "2024",
+      "organization": "PT Internusa Duta Makmur (IDNET)",
+      "description": "Mengoordinasikan kesiapan teknis tim IDNET dalam menyukseskan Ujian Layanan Jaringan Tetap Lokal (JARTAPLOK) pada tahun 2024."
+    },
+    {
+      "id": "affiliate-live-2025",
+      "title": "Inisiasi Program Affiliate Marketing & Live Streaming OBS",
+      "year": "2025–2026",
+      "organization": "PT. Teknologi Agung Nusantara (Internusa Group)",
+      "description": "Menginisiasi program affiliate marketing beserta manajemen alokasi sampel gratis serta bertugas sebagai Host Live Marketing menggunakan sistem multi-kamera OBS Studio."
+    }
+  ],
+  "softwareTools": [
+    { "name": "Figma", "category": "UI/UX Design", "icon": "/images/tools/Figma.png" },
+    { "name": "Adobe Illustrator", "category": "Vector & Packaging", "icon": "/images/tools/illustrator.svg" },
+    { "name": "Adobe Photoshop", "category": "Photo & Visual", "icon": "/images/tools/photoshop.svg" },
+    { "name": "Lightroom", "category": "Color Grading", "icon": "/images/tools/photoshop-lightroom.svg" },
+    { "name": "Premiere Pro", "category": "Video Editing", "icon": "/images/tools/premiere-pro.svg" },
+    { "name": "Adobe Audition", "category": "Audio Mixing", "icon": "/images/tools/adobe-audition.svg" },
+    { "name": "CapCut", "category": "Reels & TikTok", "icon": "/images/tools/Capcut-icon.png" },
+    { "name": "TikTok Studio", "category": "Live & Content", "icon": "/images/tools/Tiktok Studio.png" },
+    { "name": "Canva", "category": "Social Media", "icon": "/images/tools/Canva.png" },
+    { "name": "WordPress", "category": "Web CMS", "icon": "/images/tools/wordpress.svg" },
+    { "name": "GitHub", "category": "Version Control", "icon": "/images/tools/github.svg" },
+    { "name": "Antigravity AI", "category": "AI Coding & Studio", "icon": "/images/tools/antigravity-icon__full-color.png" }
   ]
 }

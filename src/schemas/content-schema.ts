@@ -279,6 +279,20 @@ export const ProcessStageSchema = z.object({
   description: z.string().min(1),
 });
 
+export const OperationalContributionSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  year: z.string().min(1),
+  organization: z.string().min(1),
+  description: z.string().min(1),
+});
+
+export const SoftwareToolSchema = z.object({
+  name: z.string().min(1),
+  category: z.string().min(1),
+  icon: z.string().min(1),
+});
+
 export const ExpertiseDataSchema = z.object({
   banner: z.object({
     kicker: z.string().min(1),
@@ -288,6 +302,8 @@ export const ExpertiseDataSchema = z.object({
   expertiseRows: z.array(ExpertiseRowSchema).min(1),
   processStages: z.array(ProcessStageSchema).min(1),
   verifiedAffiliations: z.array(z.string().min(1)).min(1),
+  operationalContributions: z.array(OperationalContributionSchema).optional().default([]),
+  softwareTools: z.array(SoftwareToolSchema).optional().default([]),
 });
 
 export type ProfileData = z.infer<typeof ProfileSchema>;

@@ -63,20 +63,20 @@ const mediaSlots = [
   },
   {
     id: 'cloudpedia-ui',
-    label: 'Proyek Cloudpedia UI',
+    label: 'Arsip & Frame Cloudpedia UI',
     path: 'public/images/projects/cloudpedia-ui.jpg',
     previewUrl: '/images/projects/cloudpedia-ui.jpg',
     accept: 'image/*',
-    note: 'Thumbnail proyek Cloudpedia',
+    note: 'Dipakai di folder Arsip & Sosial Media (galeri Proyek di Tab Semua Proyek)',
     spec: 'Rasio 16:11 (Landscape) · Min 800×550 px · Ideal 1600×1100 px · Maks 5 MB',
   },
   {
     id: 'myinternusa-crm',
-    label: 'Proyek My Internusa CRM',
+    label: 'Arsip & Frame My Internusa',
     path: 'public/images/projects/myinternusa-crm.jpg',
     previewUrl: '/images/projects/myinternusa-crm.jpg',
     accept: 'image/*',
-    note: 'Thumbnail proyek Web CRM & Mobile App',
+    note: 'Dipakai di folder Arsip & Sosial Media (galeri Proyek di Tab Semua Proyek)',
     spec: 'Rasio 16:11 (Landscape) · Min 800×550 px · Ideal 1600×1100 px · Maks 5 MB',
   },
   {
@@ -146,6 +146,12 @@ const mediaSlots = [
         </div>
         <div class="flex flex-wrap items-center gap-3">
           <span
+            id="unsaved-badge"
+            class="hidden rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 font-mono text-xs text-amber-300"
+          >
+            Belum Disimpan
+          </span>
+          <span
             id="connection-badge"
             class="rounded-full border border-[#263653] bg-[#030719] px-3 py-1 font-mono text-xs text-[#9DAAC4]"
           >
@@ -185,10 +191,31 @@ const mediaSlots = [
         <h2 class="mt-2 text-2xl font-bold">Masuk ke Portal Editor</h2>
         <p class="mt-2 text-sm leading-relaxed text-[#9DAAC4]">
           Masukkan <strong>GitHub Personal Access Token (PAT)</strong> untuk mengedit foto, skill,
-          dan proyek serta mempublikasikan perubahan langsung ke GitHub &amp; Vercel secara otomatis.
+          dan proyek serta mempublikasikan perubahan langsung ke GitHub &amp; <strong>Cloudflare Workers</strong> (<code class="text-[#16D9F7]">osiverbwi.my.id</code>) secara otomatis.
         </p>
 
         <form id="auth-form" class="mt-6 space-y-4">
+          <div>
+            <label for="github-repo" class="block text-xs font-mono uppercase tracking-wider text-[#9DAAC4]">
+              Target Repository GitHub (owner/repo)
+            </label>
+            <input
+              id="github-repo"
+              type="text"
+              value="osiver/portofolio-2026"
+              placeholder="osiver/portofolio-2026"
+              class="mt-2 w-full rounded-xl border border-[#263653] bg-[#030719] px-4 py-2.5 font-mono text-xs text-[#F5F7FF] placeholder-[#9DAAC4]/40 focus:border-[#16D9F7] focus:outline-none"
+            />
+            <div class="mt-2 flex flex-wrap gap-2">
+              <button type="button" data-repo-preset="osiver/portofolio-2026" class="rounded-lg border border-[#16D9F7]/40 bg-[#16D9F7]/10 px-2.5 py-1 font-mono text-[11px] text-[#16D9F7] hover:bg-[#16D9F7]/20 cursor-pointer">
+                osiver/portofolio-2026 (Cloudflare Auto-Deploy)
+              </button>
+              <button type="button" data-repo-preset="haliosiv/Portofolio-2026" class="rounded-lg border border-[#263653] bg-[#030719] px-2.5 py-1 font-mono text-[11px] text-[#9DAAC4] hover:border-[#16D9F7]/50 hover:text-white cursor-pointer">
+                haliosiv/Portofolio-2026
+              </button>
+            </div>
+          </div>
+
           <div>
             <label for="github-token" class="block text-xs font-mono uppercase tracking-wider text-[#9DAAC4]">
               GitHub Personal Access Token (Disimpan di Browser Anda)
@@ -213,7 +240,7 @@ const mediaSlots = [
                   class="text-[#16D9F7] underline"
                 >GitHub Fine-grained Tokens</a>.
               </li>
-              <li>Pilih repository <strong>Only select repositories → Osiverbwi/Portofolio-2026</strong>.</li>
+              <li>Pilih repository sesuai target di atas (default: <strong>osiver/portofolio-2026</strong>).</li>
               <li>Di bagian <strong>Repository permissions → Contents</strong>, pilih <strong>Read and write</strong>.</li>
               <li>Generate token lalu tempel di kolom di atas.</li>
             </ol>
@@ -264,6 +291,9 @@ const mediaSlots = [
           </button>
           <button type="button" data-tab="other" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
             Pengalaman &amp; Sertifikat
+          </button>
+          <button type="button" data-tab="expertise" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
+            Kepakaran &amp; Tools
           </button>
         </nav>
 
@@ -757,6 +787,50 @@ const mediaSlots = [
             <div id="res-list" class="space-y-4"></div>
           </div>
         </section>
+
+        <!-- TAB 7: KEPAKARAN & SOFTWARE TOOLS -->
+        <section id="tab-expertise" class="tab-panel hidden space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5">
+            <div>
+              <h2 class="text-lg font-bold">Editor Kepakaran, Alur Proses &amp; Software Tools</h2>
+              <p class="text-xs text-[#9DAAC4]">
+                Kelola 5 pilar kepakaran, 4 tahap proses, inisiatif operasional, dan daftar software di bagian Studio Kepakaran.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-save-target="expertise"
+              class="btn-save-json rounded-xl bg-[#176BFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176BFF]/90 cursor-pointer"
+            >
+              Simpan &amp; Publish Kepakaran
+            </button>
+          </div>
+
+          <div class="rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5 space-y-4">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-[#16D9F7]">5 Pilar Kepakaran</h3>
+            <div id="exp-rows-list" class="space-y-3"></div>
+          </div>
+
+          <div class="rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-mono text-xs uppercase tracking-wider text-[#16D9F7]">Inisiatif &amp; Kontribusi Operasional</h3>
+              <button id="btn-add-contrib" type="button" class="rounded-xl border border-[#16D9F7]/50 bg-[#16D9F7]/10 px-3 py-1.5 text-xs font-semibold text-[#16D9F7] hover:bg-[#16D9F7]/20 cursor-pointer">
+                + Tambah Kontribusi
+              </button>
+            </div>
+            <div id="contrib-list" class="space-y-3"></div>
+          </div>
+
+          <div class="rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-mono text-xs uppercase tracking-wider text-[#16D9F7]">Software &amp; Aplikasi yang Dikuasai</h3>
+              <button id="btn-add-tool" type="button" class="rounded-xl border border-[#16D9F7]/50 bg-[#16D9F7]/10 px-3 py-1.5 text-xs font-semibold text-[#16D9F7] hover:bg-[#16D9F7]/20 cursor-pointer">
+                + Tambah Software
+              </button>
+            </div>
+            <div id="tools-list" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -764,10 +838,20 @@ const mediaSlots = [
   <script id="portal-initial-data" type="application/json" set:html={JSON.stringify(initialPayload)} />
 
   <script>
-    const REPO_OWNER = 'Osiverbwi';
-    const REPO_NAME = 'Portofolio-2026';
+    const DEFAULT_REPO = 'osiver/portofolio-2026';
     const REPO_BRANCH = 'main';
     const TOKEN_KEY = 'halimik_studio_gh_token';
+    const REPO_KEY = 'halimik_studio_gh_repo';
+
+    function getRepoConfig() {
+      const saved = (localStorage.getItem(REPO_KEY) || DEFAULT_REPO).trim();
+      const [owner, name] = saved.split('/').map((s) => s.trim());
+      return {
+        full: owner && name ? `${owner}/${name}` : DEFAULT_REPO,
+        owner: owner || 'osiver',
+        name: name || 'portofolio-2026',
+      };
+    }
 
     interface SkillCluster {
       id: string;
@@ -902,6 +986,39 @@ const mediaSlots = [
       demoUrl?: string;
       thumbnail?: string;
       featured: boolean;
+      isPrivate?: boolean;
+    }
+
+    interface ExpertiseRow {
+      code: string;
+      title: string;
+      subtitle: string;
+      description: string;
+      scope: string;
+      targetSection: string;
+    }
+
+    interface OperationalContribution {
+      id: string;
+      title: string;
+      year: string;
+      organization: string;
+      description: string;
+    }
+
+    interface SoftwareToolItem {
+      name: string;
+      category: string;
+      icon: string;
+    }
+
+    interface ExpertiseData {
+      banner: { kicker: string; headline: string; location: string };
+      expertiseRows: ExpertiseRow[];
+      processStages: { step: string; code: string; title: string; description: string }[];
+      verifiedAffiliations: string[];
+      operationalContributions?: OperationalContribution[];
+      softwareTools?: SoftwareToolItem[];
     }
 
     interface SocialMediaFrame {
@@ -941,7 +1058,7 @@ const mediaSlots = [
       educationData: EducationData;
       awards: AwardItem[];
       researchList: ResearchItem[];
-      expertiseData: unknown;
+      expertiseData: ExpertiseData;
     }
 
     const rawDataEl = document.getElementById('portal-initial-data');
@@ -949,18 +1066,71 @@ const mediaSlots = [
 
     let githubToken = localStorage.getItem(TOKEN_KEY) || '';
     let localOnlyMode = false;
+    let hasUnsavedChanges = false;
     const pendingMediaFiles = new Map<string, File>();
 
     const authGate = document.getElementById('auth-gate')!;
     const studioWorkspace = document.getElementById('studio-workspace')!;
     const connectionBadge = document.getElementById('connection-badge')!;
+    const unsavedBadge = document.getElementById('unsaved-badge')!;
     const btnLogout = document.getElementById('btn-logout')!;
     const statusBanner = document.getElementById('status-banner')!;
     const authForm = document.getElementById('auth-form') as HTMLFormElement;
     const tokenInput = document.getElementById('github-token') as HTMLInputElement;
+    const repoInput = document.getElementById('github-repo') as HTMLInputElement;
     const btnLocalMode = document.getElementById('btn-local-mode')!;
 
-    function showStatus(message: string, type: 'success' | 'error' | 'info' = 'info') {
+    if (repoInput) {
+      repoInput.value = getRepoConfig().full;
+    }
+    document.querySelectorAll<HTMLButtonElement>('[data-repo-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (repoInput && btn.dataset.repoPreset) {
+          repoInput.value = btn.dataset.repoPreset;
+        }
+      });
+    });
+
+    function markDirty() {
+      hasUnsavedChanges = true;
+      unsavedBadge.classList.remove('hidden');
+    }
+
+    function clearDirty() {
+      hasUnsavedChanges = false;
+      unsavedBadge.classList.add('hidden');
+    }
+
+    studioWorkspace.addEventListener('input', markDirty);
+    studioWorkspace.addEventListener('change', markDirty);
+    window.addEventListener('beforeunload', (e) => {
+      if (!hasUnsavedChanges) return;
+      e.preventDefault();
+      e.returnValue = '';
+    });
+
+    function normalizePreviewUrl(url: string): string {
+      const trimmed = String(url || '').trim();
+      if (!trimmed) return '';
+      if (trimmed.includes('drive.google.com')) {
+        const fileMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+        const idParamMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        const fileId = fileMatch?.[1] || idParamMatch?.[1];
+        if (fileId) return `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`;
+      }
+      return trimmed;
+    }
+
+    function isValidHttpUrl(value: string): boolean {
+      try {
+        const parsed = new URL(value.trim());
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      } catch {
+        return false;
+      }
+    }
+
+    function showStatus(message: string, type: 'success' | 'error' | 'info' = 'info', isHtml = false) {
       statusBanner.classList.remove(
         'hidden',
         'border-emerald-500/40',
@@ -980,7 +1150,11 @@ const mediaSlots = [
       } else {
         statusBanner.classList.add('border-[#16D9F7]/40', 'bg-[#16D9F7]/10', 'text-[#F5F7FF]');
       }
-      statusBanner.innerHTML = message;
+      if (isHtml) {
+        statusBanner.innerHTML = message;
+      } else {
+        statusBanner.textContent = message;
+      }
       statusBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
@@ -1003,8 +1177,9 @@ const mediaSlots = [
       return btoa(binary);
     }
 
-    async function verifyGitHubToken(token: string): Promise<boolean> {
-      const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, {
+    async function verifyGitHubToken(token: string, repoFull?: string): Promise<boolean> {
+      const target = repoFull || getRepoConfig().full;
+      const res = await fetch(`https://api.github.com/repos/${target}`, {
         headers: {
           Authorization: `Bearer ${token}`,
           Accept: 'application/vnd.github+json',
@@ -1019,7 +1194,8 @@ const mediaSlots = [
       if (!githubToken) {
         throw new Error('Token GitHub belum terhubung.');
       }
-      const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${filePath}`;
+      const { owner, name, full } = getRepoConfig();
+      const apiUrl = `https://api.github.com/repos/${owner}/${name}/contents/${filePath}`;
 
       const fetchLatestSha = async (): Promise<string | undefined> => {
         const getRes = await fetch(`${apiUrl}?ref=${REPO_BRANCH}&_t=${Date.now()}`, {
@@ -1065,7 +1241,7 @@ const mediaSlots = [
         const err = await putRes.json().catch(() => ({}));
         if (putRes.status === 403) {
           throw new Error(
-            'Akses ditolak (403): Pastikan token GitHub Anda memiliki izin "Contents: Read and write" khusus untuk repository Osiverbwi/Portofolio-2026.'
+            `Akses ditolak (403): Pastikan token GitHub Anda memiliki izin "Contents: Read and write" untuk repository ${full}.`
           );
         }
         throw new Error(err.message || `Gagal menyimpan ${filePath} (HTTP ${putRes.status})`);
@@ -1088,29 +1264,41 @@ const mediaSlots = [
       authGate.classList.add('hidden');
       studioWorkspace.classList.remove('hidden');
       btnLogout.classList.remove('hidden');
-      connectionBadge.textContent = isLive ? 'Live Sync: GitHub + Vercel Aktif' : 'Mode Preview Lokal (Download JSON)';
+      const { full } = getRepoConfig();
+      connectionBadge.textContent = isLive ? `Live Sync: ${full} → Cloudflare` : 'Mode Preview Lokal (Download JSON)';
       connectionBadge.className = isLive
         ? 'rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300'
         : 'rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 font-mono text-xs text-amber-300';
       renderAll();
+      clearDirty();
     }
 
     authForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const token = tokenInput.value.trim();
+      const repoTarget = (repoInput?.value || DEFAULT_REPO).trim();
+      if (!repoTarget.includes('/')) {
+        showStatus('Format repository harus owner/repo (contoh: osiver/portofolio-2026).', 'error');
+        return;
+      }
       if (!token) {
         showStatus('Masukkan GitHub Personal Access Token terlebih dahulu.', 'error');
         return;
       }
-      showStatus('Memverifikasi koneksi ke GitHub Osiverbwi/Portofolio-2026...', 'info');
-      const ok = await verifyGitHubToken(token).catch(() => false);
+      localStorage.setItem(REPO_KEY, repoTarget);
+      showStatus(`Memverifikasi koneksi ke GitHub ${repoTarget}...`, 'info');
+      const ok = await verifyGitHubToken(token, repoTarget).catch(() => false);
       if (!ok) {
-        showStatus('Token tidak valid atau tidak memiliki akses ke repository Portofolio-2026.', 'error');
+        showStatus(`Token tidak valid atau tidak memiliki akses ke repository ${repoTarget}.`, 'error');
         return;
       }
       githubToken = token;
       localStorage.setItem(TOKEN_KEY, token);
-      showStatus('Terhubung ke GitHub! Setiap perubahan yang Anda simpan akan otomatis memicu deploy Vercel.', 'success');
+      showStatus(
+        `Terhubung ke <strong>${escapeHtml(repoTarget)}</strong>! Setiap perubahan yang Anda simpan akan otomatis memicu build Cloudflare Workers ke <code>osiverbwi.my.id</code>.`,
+        'success',
+        true
+      );
       unlockStudio(true);
     });
 
@@ -1211,8 +1399,9 @@ const mediaSlots = [
           const b64 = arrayBufferToBase64(buffer);
           await commitFileToGitHub(targetPath, b64, `chore(media): update ${targetPath} via studio portal`);
           showStatus(
-            `Berhasil mengunggah <strong>${targetPath}</strong> ke GitHub! Vercel sedang membangun ulang website (~30 detik).`,
-            'success'
+            `Berhasil mengunggah <strong>${escapeHtml(targetPath)}</strong> ke GitHub! Cloudflare Workers sedang membangun ulang website (~40 detik).`,
+            'success',
+            true
           );
           btn.classList.add('hidden');
         } catch (err) {
@@ -1396,7 +1585,7 @@ const mediaSlots = [
                     class="gal-drag-card grid gap-2.5 rounded-xl border border-[#263653]/80 bg-[#07132B]/70 p-3 sm:grid-cols-12 items-start transition-colors cursor-grab active:cursor-grabbing"
                   >
                     <div class="sm:col-span-3 space-y-1.5">
-                      <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.title)}" class="aspect-video w-full rounded-lg border border-[#263653] object-cover bg-[#030719]" />
+                      <img src="${escapeHtml(normalizePreviewUrl(g.src))}" alt="${escapeHtml(g.title)}" referrerpolicy="no-referrer" class="aspect-video w-full rounded-lg border border-[#263653] object-cover bg-[#030719]" />
                       <label class="block cursor-pointer rounded-lg border border-[#263653] bg-[#030719] px-2 py-1 text-center text-[11px] text-[#9DAAC4] hover:border-[#16D9F7] hover:text-white">
                         Upload Gambar
                         <input type="file" accept="image/*" class="hidden gallery-upload-input" data-proj-idx="${idx}" data-gal-idx="${gIdx}" />
@@ -2150,16 +2339,19 @@ const mediaSlots = [
       const filename = repoPath.split('/').pop() || 'data.json';
       if (localOnlyMode) {
         downloadJsonFile(filename, data);
-        showStatus(`File <strong>${filename}</strong> berhasil diunduh (Mode Lokal).`, 'success');
+        clearDirty();
+        showStatus(`File <strong>${escapeHtml(filename)}</strong> berhasil diunduh (Mode Lokal).`, 'success', true);
         return;
       }
       try {
-        showStatus(`Menyimpan <strong>${repoPath}</strong> ke GitHub...`, 'info');
+        showStatus(`Menyimpan <strong>${escapeHtml(repoPath)}</strong> ke GitHub...`, 'info', true);
         const content = utf8ToBase64(JSON.stringify(data, null, 2) + '\n');
         await commitFileToGitHub(repoPath, content, `chore(content): update ${filename} via studio portal`);
+        clearDirty();
         showStatus(
-          `Berhasil! <strong>${repoPath}</strong> tersimpan di GitHub. Vercel sedang memperbarui live website (~30 detik).`,
-          'success'
+          `Berhasil! <strong>${escapeHtml(repoPath)}</strong> tersimpan di GitHub. Cloudflare Workers sedang memperbarui <code>osiverbwi.my.id</code> (~40 detik).`,
+          'success',
+          true
         );
       } catch (err) {
         showStatus((err as Error).message, 'error');
@@ -2172,6 +2364,13 @@ const mediaSlots = [
         if (target === 'profile') {
           await saveJsonTarget('src/data/profile.json', state.profile);
         } else if (target === 'projects') {
+          const invalidProjLink = state.projects.find((p) =>
+            (p.links || []).some((l) => l.url.trim() && !isValidHttpUrl(l.url))
+          );
+          if (invalidProjLink) {
+            showStatus(`URL tautan pada proyek "${invalidProjLink.title}" tidak valid (harus diawali https:// atau http://).`, 'error');
+            return;
+          }
           const sanitizedProjects = state.projects.map((p) => ({
             ...p,
             links: (p.links || []).filter((l) => Boolean(l.url && l.url.trim())),
@@ -2180,15 +2379,29 @@ const mediaSlots = [
         } else if (target === 'experience') {
           await saveJsonTarget('src/data/experience.json', state.experiences);
         } else if (target === 'education') {
+          const invalidCert = state.educationData.certifications.find((c) => !isValidHttpUrl(c.certificateUrl));
+          if (invalidCert) {
+            showStatus(`URL sertifikat "${invalidCert.title}" tidak valid (wajib URL https://...).`, 'error');
+            return;
+          }
           await saveJsonTarget('src/data/education.json', state.educationData);
         } else if (target === 'awards') {
           await saveJsonTarget('src/data/awards.json', state.awards);
         } else if (target === 'research') {
           await saveJsonTarget('src/data/research.json', state.researchList);
         } else if (target === 'repos') {
+          const invalidRepo = (state.repoShowcases || []).find(
+            (r) => !isValidHttpUrl(r.repoUrl) || (r.demoUrl && r.demoUrl.trim() && !isValidHttpUrl(r.demoUrl))
+          );
+          if (invalidRepo) {
+            showStatus(`URL Repo/Demo pada "${invalidRepo.name}" tidak valid (harus diawali https:// atau http://).`, 'error');
+            return;
+          }
           await saveJsonTarget('src/data/repos.json', state.repoShowcases);
         } else if (target === 'social') {
           await saveJsonTarget('src/data/social-media.json', state.socialMediaShowcase);
+        } else if (target === 'expertise') {
+          await saveJsonTarget('src/data/expertise.json', state.expertiseData);
         }
       });
     });
@@ -2220,7 +2433,7 @@ const mediaSlots = [
         card.className = 'rounded-2xl border border-[#263653] bg-[#07132B]/80 p-4 space-y-3';
         card.innerHTML = `
           <div class="aspect-[4/5] max-h-[190px] w-full overflow-hidden rounded-xl border border-[#263653] bg-[#030719]">
-            <img src="${escapeHtml(frame.image)}" alt="${escapeHtml(frame.title)}" class="h-full w-full object-cover" />
+            <img src="${escapeHtml(normalizePreviewUrl(frame.image))}" alt="${escapeHtml(frame.title)}" referrerpolicy="no-referrer" class="h-full w-full object-cover" />
           </div>
           <div class="flex items-center justify-between">
             <span class="font-mono text-xs text-[#16D9F7]">FRAME #${escapeHtml(frame.number)}</span>
@@ -2287,7 +2500,7 @@ const mediaSlots = [
         card.className = 'rounded-2xl border border-[#263653] bg-[#030719]/75 p-3 space-y-2.5';
         card.innerHTML = `
           <div class="aspect-[4/5] max-h-[160px] w-full overflow-hidden rounded-xl border border-[#263653] bg-[#030719]">
-            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="h-full w-full object-cover" />
+            <img src="${escapeHtml(normalizePreviewUrl(item.image))}" alt="${escapeHtml(item.title)}" referrerpolicy="no-referrer" class="h-full w-full object-cover" />
           </div>
           <div class="flex items-center justify-between gap-2">
             <span class="font-mono text-[10px] font-semibold text-[#16D9F7]">COVER KARTU KOLASE #${idx + 1}</span>
@@ -2434,11 +2647,15 @@ const mediaSlots = [
         card.className = 'rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5 space-y-3';
         card.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center gap-3">
               <span class="font-mono text-xs text-[#16D9F7]">REPO &amp; DEMO #${idx + 1}</span>
               <label class="inline-flex items-center gap-1.5 text-xs text-[#9DAAC4] cursor-pointer">
                 <input type="checkbox" data-repo-field="featured" data-idx="${idx}" ${repo.featured ? 'checked' : ''} class="accent-[#176BFF]" />
                 Tampilkan di Website
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-xs text-amber-300 cursor-pointer">
+                <input type="checkbox" data-repo-field="isPrivate" data-idx="${idx}" ${repo.isPrivate ? 'checked' : ''} class="accent-amber-400" />
+                Repo Pribadi (Akses Terbatas)
               </label>
             </div>
             <button type="button" data-del-repo="${idx}" class="text-xs text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
@@ -2493,6 +2710,8 @@ const mediaSlots = [
           const field = el.dataset.repoField as keyof RepoShowcaseItem;
           if (field === 'featured') {
             state.repoShowcases[idx].featured = (el as HTMLInputElement).checked;
+          } else if (field === 'isPrivate') {
+            state.repoShowcases[idx].isPrivate = (el as HTMLInputElement).checked;
           } else if (field === 'techStack') {
             state.repoShowcases[idx].techStack = el.value.split(',').map((s) => s.trim()).filter(Boolean);
           } else if (field === 'name' || field === 'repoName' || field === 'repoUrl' || field === 'demoUrl' || field === 'year' || field === 'description' || field === 'thumbnail') {
@@ -2547,16 +2766,162 @@ const mediaSlots = [
       state.repoShowcases.unshift({
         id: `repo-${Date.now()}`,
         name: 'Proyek Web Baru',
-        repoName: 'Osiverbwi/nama-repo',
+        repoName: 'osiver/nama-repo',
         year: '2026',
         description: 'Deskripsi singkat aplikasi atau website.',
         techStack: ['HTML', 'JavaScript'],
-        repoUrl: 'https://github.com/Osiverbwi/',
+        repoUrl: 'https://github.com/osiver/',
         demoUrl: '',
         thumbnail: '',
         featured: true,
+        isPrivate: false,
       });
       renderReposList();
+    });
+
+    // Visual Expertise, Contributions & Software Tools Renderer
+    function renderExpertiseEditor() {
+      const exp = state.expertiseData;
+      if (!exp) return;
+
+      const rowsContainer = document.getElementById('exp-rows-list')!;
+      rowsContainer.innerHTML = '';
+      (exp.expertiseRows || []).forEach((row, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-[#263653] bg-[#030719]/75 p-4 space-y-2.5';
+        card.innerHTML = `
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div>
+              <label class="block text-[11px] font-mono text-[#9DAAC4]">Judul (${escapeHtml(row.code)})</label>
+              <input type="text" data-exprow-field="title" data-idx="${idx}" value="${escapeHtml(row.title)}" class="mt-1 w-full rounded-lg border border-[#263653] bg-[#07132B] px-3 py-1.5 text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono text-[#9DAAC4]">Subjudul</label>
+              <input type="text" data-exprow-field="subtitle" data-idx="${idx}" value="${escapeHtml(row.subtitle)}" class="mt-1 w-full rounded-lg border border-[#263653] bg-[#07132B] px-3 py-1.5 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono text-[#9DAAC4]">Scope &amp; Target (#arsip / #proyek)</label>
+              <div class="mt-1 flex gap-2">
+                <input type="text" data-exprow-field="scope" data-idx="${idx}" value="${escapeHtml(row.scope)}" class="w-1/2 rounded-lg border border-[#263653] bg-[#07132B] px-2.5 py-1.5 font-mono text-[11px]" />
+                <input type="text" data-exprow-field="targetSection" data-idx="${idx}" value="${escapeHtml(row.targetSection)}" class="w-1/2 rounded-lg border border-[#263653] bg-[#07132B] px-2.5 py-1.5 font-mono text-[11px] text-[#16D9F7]" />
+              </div>
+            </div>
+            <div class="sm:col-span-3">
+              <textarea rows="2" data-exprow-field="description" data-idx="${idx}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-3 py-1.5 text-xs text-[#9DAAC4]">${escapeHtml(row.description)}</textarea>
+            </div>
+          </div>
+        `;
+        rowsContainer.appendChild(card);
+      });
+
+      rowsContainer.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-exprow-field]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.exprowField as keyof ExpertiseRow;
+          if (exp.expertiseRows[idx] && field) {
+            exp.expertiseRows[idx][field] = el.value;
+          }
+        });
+      });
+
+      const contribContainer = document.getElementById('contrib-list')!;
+      contribContainer.innerHTML = '';
+      if (!exp.operationalContributions) exp.operationalContributions = [];
+      exp.operationalContributions.forEach((c, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-[#263653] bg-[#030719]/75 p-4 space-y-2.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] text-[#16D9F7]">KONTRIBUSI #${idx + 1}</span>
+            <button type="button" data-del-contrib="${idx}" class="text-xs text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <input type="text" placeholder="Judul Inisiatif" data-contrib-field="title" data-idx="${idx}" value="${escapeHtml(c.title)}" class="sm:col-span-2 rounded-lg border border-[#263653] bg-[#07132B] px-3 py-1.5 text-xs font-semibold" />
+            <input type="text" placeholder="Tahun" data-contrib-field="year" data-idx="${idx}" value="${escapeHtml(c.year)}" class="rounded-lg border border-[#263653] bg-[#07132B] px-3 py-1.5 text-xs" />
+            <input type="text" placeholder="Organisasi" data-contrib-field="organization" data-idx="${idx}" value="${escapeHtml(c.organization)}" class="sm:col-span-3 rounded-lg border border-[#263653] bg-[#07132B] px-3 py-1.5 text-xs" />
+            <textarea rows="2" placeholder="Deskripsi..." data-contrib-field="description" data-idx="${idx}" class="sm:col-span-3 rounded-lg border border-[#263653] bg-[#07132B] px-3 py-1.5 text-xs text-[#9DAAC4]">${escapeHtml(c.description)}</textarea>
+          </div>
+        `;
+        contribContainer.appendChild(card);
+      });
+
+      contribContainer.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-contrib-field]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.contribField as keyof OperationalContribution;
+          if (exp.operationalContributions?.[idx] && field) {
+            exp.operationalContributions[idx][field] = el.value;
+          }
+        });
+      });
+
+      contribContainer.querySelectorAll<HTMLButtonElement>('[data-del-contrib]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          exp.operationalContributions?.splice(Number(btn.dataset.delContrib), 1);
+          renderExpertiseEditor();
+          markDirty();
+        });
+      });
+
+      const toolsContainer = document.getElementById('tools-list')!;
+      toolsContainer.innerHTML = '';
+      if (!exp.softwareTools) exp.softwareTools = [];
+      exp.softwareTools.forEach((tool, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-[#263653] bg-[#030719]/75 p-3 space-y-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <img src="${escapeHtml(tool.icon)}" alt="${escapeHtml(tool.name)}" class="h-7 w-7 rounded bg-[#07132B] object-contain p-1" />
+            <button type="button" data-del-tool="${idx}" class="text-[11px] text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
+          </div>
+          <input type="text" placeholder="Nama Software" data-tool-field="name" data-idx="${idx}" value="${escapeHtml(tool.name)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2.5 py-1 text-xs font-semibold" />
+          <input type="text" placeholder="Kategori" data-tool-field="category" data-idx="${idx}" value="${escapeHtml(tool.category)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2.5 py-1 text-[11px] text-[#9DAAC4]" />
+          <input type="text" placeholder="Path Ikon (/images/tools/...)" data-tool-field="icon" data-idx="${idx}" value="${escapeHtml(tool.icon)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2.5 py-1 font-mono text-[10px]" />
+        `;
+        toolsContainer.appendChild(card);
+      });
+
+      toolsContainer.querySelectorAll<HTMLInputElement>('[data-tool-field]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.toolField as keyof SoftwareToolItem;
+          if (exp.softwareTools?.[idx] && field) {
+            exp.softwareTools[idx][field] = el.value;
+          }
+        });
+      });
+
+      toolsContainer.querySelectorAll<HTMLButtonElement>('[data-del-tool]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          exp.softwareTools?.splice(Number(btn.dataset.delTool), 1);
+          renderExpertiseEditor();
+          markDirty();
+        });
+      });
+    }
+
+    document.getElementById('btn-add-contrib')?.addEventListener('click', () => {
+      if (!state.expertiseData.operationalContributions) state.expertiseData.operationalContributions = [];
+      state.expertiseData.operationalContributions.unshift({
+        id: `contrib-${Date.now()}`,
+        title: 'Inisiatif Baru',
+        year: '2026',
+        organization: 'Internusa Group',
+        description: 'Deskripsi kontribusi operasional.',
+      });
+      renderExpertiseEditor();
+      markDirty();
+    });
+
+    document.getElementById('btn-add-tool')?.addEventListener('click', () => {
+      if (!state.expertiseData.softwareTools) state.expertiseData.softwareTools = [];
+      state.expertiseData.softwareTools.push({
+        name: 'Software Baru',
+        category: 'Desain / Teknis',
+        icon: '/images/tools/Figma.png',
+      });
+      renderExpertiseEditor();
+      markDirty();
     });
 
     function escapeHtml(str: string): string {
@@ -2578,6 +2943,7 @@ const mediaSlots = [
       renderEducationList();
       renderAwardsList();
       renderResearchList();
+      renderExpertiseEditor();
     }
 
     // Auto-unlock if saved token is valid
