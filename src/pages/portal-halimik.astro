@@ -36,12 +36,30 @@ const mediaSlots = [
   },
   {
     id: 'hero-glass',
-    label: 'Visual 3D Hero',
+    label: 'Visual 3D Hero (Orb)',
     path: 'public/images/profile/hero-glass-object.jpg',
     previewUrl: '/images/profile/hero-glass-object.jpg',
     accept: 'image/*',
     note: 'Objek kristal 3D di bagian atas',
     spec: 'Rasio 1:1 (Persegi) · Min 500×500 px · Ideal 1000×1000 px · Maks 5 MB',
+  },
+  {
+    id: 'hero-crystal-star',
+    label: 'Visual 3D Hero (Crystal Star)',
+    path: 'public/images/profile/hero-crystal-star.jpg',
+    previewUrl: '/images/profile/hero-crystal-star.jpg',
+    accept: 'image/*',
+    note: 'Aksen bintang kristal kanan atas Hero',
+    spec: 'Rasio 1:1 (Persegi) · Min 400×400 px · Ideal 800×800 px · Maks 5 MB',
+  },
+  {
+    id: 'hero-glass-cursor',
+    label: 'Visual 3D Hero (Glass Cursor)',
+    path: 'public/images/profile/hero-glass-cursor.png',
+    previewUrl: '/images/profile/hero-glass-cursor.png',
+    accept: 'image/*',
+    note: 'Aksen kursor kaca 3D di Hero (PNG transparan)',
+    spec: 'Rasio 1:1 PNG Transparan · Ideal 800×800 px · Maks 5 MB',
   },
   {
     id: 'cloudpedia-ui',
@@ -432,9 +450,9 @@ const mediaSlots = [
         <section id="tab-social" class="tab-panel hidden space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5">
             <div>
-              <h2 class="text-lg font-bold">Editor Sosial Media &amp; Content Creator (5 Frame Looping)</h2>
+              <h2 class="text-lg font-bold">Editor Sosial Media &amp; Content Creator (8 Frame Looping)</h2>
               <p class="text-xs text-[#9DAAC4]">
-                Atur 5 frame gambar yang bergeser otomatis secara lambat &amp; terus-menerus. Spek ideal: 600×750 px (Portrait/4:5), Maks 5 MB (atau 15 MB jika mode Detail Tinggi aktif).
+                Atur 8 kartu kipas di folder depan serta proyek kolase pada halaman /karya-sosial-media. Spek ideal: 600×750 px (Portrait/4:5), Maks 5 MB (atau 15 MB jika mode Detail Tinggi aktif).
               </p>
             </div>
             <button
@@ -1576,7 +1594,7 @@ const mediaSlots = [
         summary: 'Deskripsi singkat proyek baru.',
         deliverables: ['Deliverable 1'],
         outcomes: ['Outcome 1'],
-        links: [{ label: 'Lihat Presentasi', url: '' }],
+        links: [],
         gallery: [
           {
             src: '/images/projects/cloudpedia-ui.jpg',
@@ -2154,7 +2172,11 @@ const mediaSlots = [
         if (target === 'profile') {
           await saveJsonTarget('src/data/profile.json', state.profile);
         } else if (target === 'projects') {
-          await saveJsonTarget('src/data/projects.json', state.projects);
+          const sanitizedProjects = state.projects.map((p) => ({
+            ...p,
+            links: (p.links || []).filter((l) => Boolean(l.url && l.url.trim())),
+          }));
+          await saveJsonTarget('src/data/projects.json', sanitizedProjects);
         } else if (target === 'experience') {
           await saveJsonTarget('src/data/experience.json', state.experiences);
         } else if (target === 'education') {
@@ -2530,7 +2552,7 @@ const mediaSlots = [
         description: 'Deskripsi singkat aplikasi atau website.',
         techStack: ['HTML', 'JavaScript'],
         repoUrl: 'https://github.com/Osiverbwi/',
-        demoUrl: 'https://',
+        demoUrl: '',
         thumbnail: '',
         featured: true,
       });

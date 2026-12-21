@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Code2, ExternalLink, Globe, Lock, X } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Code2, ExternalLink, Globe, Lock, Pause, Play, X } from '@lucide/astro';
 import { normalizeMediaUrl } from '../lib/content';
 import type { ProjectItem, RepoShowcaseItem, SocialMediaShowcase } from '../schemas/content-schema';
 
@@ -19,28 +19,16 @@ const categories = [
 
 const videoCategories = [
   {
+    id: 'social-media-design',
     index: '01',
-    title: 'UI/UX DESIGN',
-    subtitle: 'Cloudpedia & My Internusa — Interface & Product System',
-    videoSrc: '/videos/ui-ux-design.mp4',
-    poster: '/images/projects/Claudpedia/Cloudpedia_Thumbnail_3x2_4K.jpg',
-  },
-  {
-    index: '02',
-    title: 'BRANDING & PACKAGING',
-    subtitle: 'Onilink & PackVision 3D — Visual Identity & Kemasan',
-    videoSrc: '/videos/branding-packaging.mp4',
-    poster: '/images/projects/onilink-packaging.jpg',
-  },
-  {
-    index: '03',
     title: 'SOCIAL MEDIA DESIGN',
     subtitle: '@idnet.official & @Onilinkofficial — Visual Campaign',
     videoSrc: '/videos/social-media-design.mp4',
     poster: '/images/projects/Sosial%20Media%20Managemen/IDNET_Social_Poster_Collage_01.jpg',
   },
   {
-    index: '04',
+    id: 'motion-graphics',
+    index: '02',
     title: 'MOTION GRAPHICS',
     subtitle: 'Konten Edukasi, Video Review & Live OBS Production',
     videoSrc: '/videos/motion-graphics.mp4',
@@ -149,7 +137,7 @@ const totalCountLabel = padTwo(featuredProjects.length);
           const itemIndexLabel = padTwo(index + 1);
           const primaryOutcome =
             project.outcomes[0] ?? project.deliverables[0] ?? project.role;
-          const stickyTopPx = 88 + index * 14;
+          const stickyTopPx = 80 + index * 10;
 
           return (
             <article
@@ -157,7 +145,7 @@ const totalCountLabel = padTwo(featuredProjects.length);
               data-project-index={index}
               data-project-category={project.category}
               style={`--sticky-top: ${stickyTopPx}px; z-index: ${index + 1};`}
-              class="project-stack-card grid grid-cols-1 items-start gap-8 rounded-3xl border border-[#263653] bg-[#060E26]/95 p-5 shadow-[0_-22px_54px_-18px_rgba(3,7,25,0.98),0_26px_64px_-24px_rgba(23,107,255,0.28)] backdrop-blur-xl transition-colors duration-300 will-change-transform sm:p-7 lg:sticky lg:top-[var(--sticky-top)] lg:grid-cols-12 lg:gap-12 lg:p-9"
+              class="project-stack-card grid grid-cols-1 items-start gap-7 rounded-3xl border border-[#263653] bg-[#060E26]/95 p-5 shadow-[0_-22px_54px_-18px_rgba(3,7,25,0.98),0_26px_64px_-24px_rgba(23,107,255,0.28)] backdrop-blur-xl transition-colors duration-300 will-change-transform sm:p-6 lg:sticky lg:top-[var(--sticky-top)] lg:grid-cols-12 lg:gap-10 lg:p-7"
             >
               <!-- Left: Multi-Image Project Gallery with Glowing Cyan Corner Brackets & Captions -->
               <div class="lg:col-span-6" data-gallery-root={project.id} data-gallery-count={gallery.length}>
@@ -185,6 +173,7 @@ const totalCountLabel = padTwo(featuredProjects.length);
                         data-slide-title={item.title}
                         data-slide-caption={item.caption}
                         referrerpolicy="no-referrer"
+                        loading={index === 0 && gIdx === 0 ? 'eager' : 'lazy'}
                         class={`h-full w-full object-cover transition-all duration-300 hover:scale-[1.03] ${
                           gIdx === 0 ? 'block' : 'hidden'
                         }`}
@@ -258,6 +247,7 @@ const totalCountLabel = padTwo(featuredProjects.length);
                           <img
                             src={item.src}
                             alt={item.title}
+                            loading="lazy"
                             class="h-full w-full object-cover"
                           />
                         </button>
@@ -317,10 +307,13 @@ const totalCountLabel = padTwo(featuredProjects.length);
 
                 <!-- Thin Outlined Tag Row matching 04-projects screenshot -->
                 {project.deliverables.length > 0 && (
-                  <div class="mt-5 flex flex-wrap gap-2">
+                  <div class="mt-4 flex flex-wrap gap-2">
                     {project.deliverables.slice(0, 3).map((tag) => (
-                      <span class="rounded-full border border-[#263653] bg-[#07132B]/70 px-3 py-1 font-mono text-[11px] text-[#9DAAC4]">
-                        {tag.length > 36 ? `${tag.slice(0, 34)}…` : tag}
+                      <span
+                        title={tag}
+                        class="max-w-[260px] truncate rounded-full border border-[#263653] bg-[#07132B]/70 px-3 py-1 font-mono text-[11px] text-[#9DAAC4]"
+                      >
+                        {tag}
                       </span>
                     ))}
                   </div>
@@ -455,12 +448,6 @@ const totalCountLabel = padTwo(featuredProjects.length);
                   <span>{repo.isPrivate ? 'REPO PRIBADI' : 'REPO GITHUB'}</span>
                   <ExternalLink class="h-3 w-3" aria-hidden="true" />
                 </a>
-                {repo.isPrivate && (
-                  <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 font-mono text-[10px] font-medium text-amber-300">
-                    <Lock class="h-3 w-3 text-amber-400" aria-hidden="true" />
-                    <span>Akses Terbatas</span>
-                  </span>
-                )}
               </div>
             </article>
             );
@@ -522,7 +509,7 @@ const totalCountLabel = padTwo(featuredProjects.length);
                       data-fan-tx={tx}
                       data-fan-ty={ty}
                       style={`transform: translateX(${tx}px) translateY(${ty}px) rotate(${rot}deg); z-index: ${10 + fIdx};`}
-                      class="absolute bottom-3 flex h-44 w-32 flex-col overflow-hidden rounded-2xl border border-[#16D9F7]/45 bg-[#07132B] p-2 shadow-[0_18px_36px_-14px_rgba(3,7,25,0.95)] transition-all duration-700 ease-out sm:h-56 sm:w-40 sm:p-2.5"
+                      class="absolute bottom-3 flex h-40 w-28 flex-col overflow-hidden rounded-2xl border border-[#16D9F7]/45 bg-[#07132B] p-2 shadow-[0_18px_36px_-14px_rgba(3,7,25,0.95)] transition-all duration-700 ease-out sm:h-56 sm:w-40 sm:p-2.5"
                     >
                       <!-- Editorial Bold Headline Header -->
                       <div class="mb-2 shrink-0 px-0.5">
@@ -595,44 +582,65 @@ const totalCountLabel = padTwo(featuredProjects.length);
       </div>
     )}
 
-    <!-- Unified Video Showcases under 04C Social Media Management & Content Creator -->
-    <div class="mt-10 space-y-0">
-      {videoCategories.map((cat) => (
-        <article class="w-full">
-          <!-- Compact Full-Width Horizontal Category Headline Strip -->
-          <div class="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen border-y border-[#16D9F7]/30 bg-gradient-to-r from-[#05122E] via-[#0B2A63] to-[#05122E]">
-            <div class="mx-auto flex max-w-6xl flex-col justify-between gap-0.5 px-4 py-1.5 sm:flex-row sm:items-center sm:gap-2 sm:px-6 sm:py-2.5">
-              <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                <span data-motion="subheading" class="font-mono text-[9px] font-semibold tracking-[0.16em] text-[#16D9F7] sm:text-[10px]">
-                  {cat.index} //
-                </span>
-                <h3 data-motion="heading" class="blueshift-silver-gradient font-display text-xs font-bold uppercase tracking-[-0.01em] sm:text-base sm:tracking-[-0.02em]">
-                  {cat.title}
-                </h3>
-              </div>
-              <p data-motion="text" class="truncate font-mono text-[10px] leading-tight text-[#9DAAC4] sm:text-right sm:text-xs">
-                {cat.subtitle}
-              </p>
-            </div>
+    <!-- Interactive Video Reel Showcase (04C) -->
+    {videoCategories.length > 0 && (
+      <div class="mt-14 overflow-hidden rounded-3xl border border-[#16D9F7]/30 bg-[#060E26]/95 shadow-[0_24px_64px_-24px_rgba(23,107,255,0.4)]">
+        <div class="flex flex-col justify-between gap-4 border-b border-[#263653] bg-[#030719]/85 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Kategori video showcase">
+            {videoCategories.map((cat, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-video-tab={cat.id}
+                data-video-subtitle={cat.subtitle}
+                class={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-[11px] font-semibold tracking-wider transition-all cursor-pointer ${
+                  idx === 0
+                    ? 'border-[#16D9F7]/70 bg-[#176BFF] text-[#F5F7FF] shadow-[0_0_18px_-4px_rgba(22,217,247,0.65)]'
+                    : 'border-[#263653] bg-[#07132B]/80 text-[#9DAAC4] hover:border-[#16D9F7]/50 hover:text-[#F5F7FF]'
+                }`}
+              >
+                <span class="text-[#16D9F7]">{cat.index}</span>
+                <span>{cat.title}</span>
+              </button>
+            ))}
           </div>
 
-          <!-- Full-Frame Edge-to-Edge 21:9 Looping Video Showcase -->
-          <div data-motion="media" class="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] aspect-[21/9] w-screen overflow-hidden bg-[#030719]">
+          <div class="flex items-center justify-between gap-3 sm:justify-end">
+            <p id="video-reel-subtitle" class="truncate font-mono text-[11px] text-[#9DAAC4]">
+              {videoCategories[0]?.subtitle}
+            </p>
+            <button
+              type="button"
+              id="video-reel-toggle"
+              aria-label="Jeda atau putar video"
+              class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#263653] bg-[#07132B] px-3.5 font-mono text-[11px] font-medium text-[#F5F7FF] transition-colors hover:border-[#16D9F7] hover:text-[#16D9F7] cursor-pointer"
+            >
+              <Pause id="video-icon-pause" class="h-3.5 w-3.5" aria-hidden="true" />
+              <Play id="video-icon-play" class="hidden h-3.5 w-3.5" aria-hidden="true" />
+              <span id="video-toggle-label">JEDA</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="relative aspect-video sm:aspect-[21/9] w-full overflow-hidden bg-[#030719]">
+          {videoCategories.map((cat, idx) => (
             <video
-              class="absolute inset-0 block h-full w-full object-cover"
-              autoplay
+              data-video-panel={cat.id}
+              class={`absolute inset-0 block h-full w-full object-cover ${idx === 0 ? '' : 'hidden'}`}
+              autoplay={idx === 0}
               muted
               loop
               playsinline
-              preload="metadata"
+              preload={idx === 0 ? 'metadata' : 'none'}
               poster={cat.poster}
             >
               <source src={cat.videoSrc} type="video/mp4" />
             </video>
-          </div>
-        </article>
-      ))}
-    </div>
+          ))}
+        </div>
+      </div>
+    )}
 
     <!-- Contrasting NEXT CONTRIBUTION Panel between Projects & Kepakaran -->
     <div data-motion="media" class="mt-20 overflow-hidden rounded-3xl border border-[#16D9F7]/35 bg-gradient-to-r from-[#07132B] via-[#05091D] to-[#07132B] p-6 shadow-[0_24px_64px_-24px_rgba(23,107,255,0.5)] sm:p-10">
@@ -799,32 +807,6 @@ const totalCountLabel = padTwo(featuredProjects.length);
   }
 
   <div aria-hidden="true" class="blueshift-divider mt-20 sm:mt-24" />
-
-  <!-- Social Media High-Detail Image Lightbox Modal -->
-  <div
-    id="social-lightbox-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Detail gambar karya media sosial"
-    class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-[#030719]/90 p-4 backdrop-blur-md"
-  >
-    <div class="blueshift-surface relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl p-4 sm:p-6">
-      <button
-        type="button"
-        id="social-lightbox-close"
-        aria-label="Tutup pratinjau gambar"
-        class="absolute top-4 right-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#263653] bg-[#030719]/90 text-[#F5F7FF] hover:border-[#16D9F7] cursor-pointer"
-      >
-        <X class="h-4 w-4" aria-hidden="true" />
-      </button>
-      <img id="social-lightbox-img" src="" alt="" class="max-h-[65vh] w-full rounded-xl object-contain bg-[#030719]" />
-      <div class="mt-4">
-        <p id="social-lightbox-tag" class="font-mono text-[11px] tracking-wider text-[#16D9F7] uppercase"></p>
-        <h4 id="social-lightbox-title" class="mt-1 font-display text-xl font-bold text-[#F5F7FF]"></h4>
-        <p id="social-lightbox-caption" class="mt-1 text-sm text-[#9DAAC4]"></p>
-      </div>
-    </div>
-  </div>
 </section>
 
 <script>
@@ -926,7 +908,84 @@ const totalCountLabel = padTwo(featuredProjects.length);
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeAllModals();
-      document.getElementById('social-lightbox-modal')?.classList.add('hidden');
+    }
+  });
+
+  // Interactive Video Reel Showcase tabs & play/pause toggle
+  const videoTabBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-video-tab]')
+  );
+  const videoPanels = Array.from(
+    document.querySelectorAll<HTMLVideoElement>('[data-video-panel]')
+  );
+  const videoSubtitleEl = document.getElementById('video-reel-subtitle');
+  const videoToggleBtn = document.getElementById('video-reel-toggle');
+  const videoIconPause = document.getElementById('video-icon-pause');
+  const videoIconPlay = document.getElementById('video-icon-play');
+  const videoToggleLabel = document.getElementById('video-toggle-label');
+  let activeVideoId = videoTabBtns[0]?.dataset.videoTab ?? '';
+  let userPausedVideo = prefersReducedMotion;
+
+  const syncVideoToggleUI = (isPaused: boolean) => {
+    videoIconPause?.classList.toggle('hidden', isPaused);
+    videoIconPlay?.classList.toggle('hidden', !isPaused);
+    if (videoToggleLabel) {
+      videoToggleLabel.textContent = isPaused ? 'PUTAR' : 'JEDA';
+    }
+  };
+
+  if (prefersReducedMotion && videoPanels[0]) {
+    videoPanels[0].pause();
+    syncVideoToggleUI(true);
+  }
+
+  videoTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.videoTab ?? '';
+      if (!targetId || targetId === activeVideoId) return;
+      activeVideoId = targetId;
+
+      if (videoSubtitleEl && btn.dataset.videoSubtitle) {
+        videoSubtitleEl.textContent = btn.dataset.videoSubtitle;
+      }
+
+      videoTabBtns.forEach((b) => {
+        const isMatch = b.dataset.videoTab === targetId;
+        b.setAttribute('aria-selected', String(isMatch));
+        b.classList.toggle('border-[#16D9F7]/70', isMatch);
+        b.classList.toggle('bg-[#176BFF]', isMatch);
+        b.classList.toggle('text-[#F5F7FF]', isMatch);
+        b.classList.toggle('shadow-[0_0_18px_-4px_rgba(22,217,247,0.65)]', isMatch);
+        b.classList.toggle('border-[#263653]', !isMatch);
+        b.classList.toggle('bg-[#07132B]/80', !isMatch);
+        b.classList.toggle('text-[#9DAAC4]', !isMatch);
+      });
+
+      videoPanels.forEach((vid) => {
+        const isMatch = vid.dataset.videoPanel === targetId;
+        vid.classList.toggle('hidden', !isMatch);
+        if (isMatch) {
+          if (!userPausedVideo) {
+            vid.play().catch(() => {});
+          }
+        } else {
+          vid.pause();
+        }
+      });
+    });
+  });
+
+  videoToggleBtn?.addEventListener('click', () => {
+    const currentVid = videoPanels.find((v) => v.dataset.videoPanel === activeVideoId);
+    if (!currentVid) return;
+    if (currentVid.paused) {
+      userPausedVideo = false;
+      currentVid.play().catch(() => {});
+      syncVideoToggleUI(false);
+    } else {
+      userPausedVideo = true;
+      currentVid.pause();
+      syncVideoToggleUI(true);
     }
   });
 
@@ -941,7 +1000,7 @@ const totalCountLabel = padTwo(featuredProjects.length);
         const isActive = idx === activeFanIdx;
         const rot = Number(card.dataset.fanRot || 0);
         const rawTx = Number(card.dataset.fanTx || 0);
-        const tx = isMobile ? Math.round(rawTx * 0.55) : rawTx;
+        const tx = isMobile ? Math.round(rawTx * 0.34) : rawTx;
         const baseTy = Number(card.dataset.fanTy || 0);
         const ty = baseTy - (isActive ? 20 : 0);
         const scale = isActive ? 1.07 : 1;

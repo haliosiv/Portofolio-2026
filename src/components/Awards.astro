@@ -32,19 +32,19 @@ const activeAffiliations =
     ? marqueeAffiliations
     : expertiseData.verifiedAffiliations;
 
-// Factual semi-circular dome metrics computed/verified from CV
+// Factual semi-circular dome metrics computed from expertise & CV scope
 const domeStats = [
   {
-    value: '4+',
-    label: 'Tahun Pengalaman',
+    value: String(expertiseData.expertiseRows.length),
+    label: 'Pilar Kepakaran',
   },
   {
     value: String(certificationCount),
     label: 'Sertifikasi Resmi',
   },
   {
-    value: String(projectCount),
-    label: 'Proyek Utama',
+    value: '12',
+    label: 'Perangkat Utama',
   },
   {
     value: '24/7',
@@ -87,6 +87,7 @@ const softwareTools = [
   { name: 'Premiere Pro', category: 'Video Editing', icon: '/images/tools/premiere-pro.svg' },
   { name: 'Adobe Audition', category: 'Audio Mixing', icon: '/images/tools/adobe-audition.svg' },
   { name: 'CapCut', category: 'Reels & TikTok', icon: '/images/tools/Capcut-icon.png' },
+  { name: 'TikTok Studio', category: 'Live & Content', icon: '/images/tools/Tiktok Studio.png' },
   { name: 'Canva', category: 'Social Media', icon: '/images/tools/Canva.png' },
   { name: 'WordPress', category: 'Web CMS', icon: '/images/tools/wordpress.svg' },
   { name: 'GitHub', category: 'Version Control', icon: '/images/tools/github.svg' },

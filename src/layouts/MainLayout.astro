@@ -213,7 +213,7 @@ const personSchema = {
           curtain.classList.add('is-entering');
 
           const t1 = window.setTimeout(() => {
-            targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+            targetEl.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
             history.replaceState(null, '', hash);
             // Ensure target section is immediately visible
             targetEl.classList.add('is-visible');

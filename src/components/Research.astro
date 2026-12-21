@@ -15,7 +15,7 @@ interface Props {
   researchList: ResearchItem[];
 }
 
-const { folders, researchList } = Astro.props;
+const { folders } = Astro.props;
 const totalEntries = folders.reduce((acc, f) => acc + f.entries.length, 0);
 const firstFolder = folders[0];
 ---
@@ -182,7 +182,7 @@ const firstFolder = folders[0];
 
               <div
                 id="archive-year-filters"
-                class="flex flex-wrap items-center gap-1 rounded-lg border border-[#263653] bg-[#05091D] p-1"
+                class="hidden flex-wrap items-center gap-1 rounded-lg border border-[#263653] bg-[#05091D] p-1"
               />
             </div>
           </div>
@@ -223,9 +223,14 @@ const firstFolder = folders[0];
                           <h4 class="font-mono text-xs font-semibold text-[#F5F7FF] sm:text-sm">
                             {entry.title}
                           </h4>
-                          <p class="mt-0.5 text-xs text-[#9DAAC4] line-clamp-1">
+                          <p class="mt-0.5 text-xs text-[#9DAAC4] line-clamp-2">
                             {entry.description}
                           </p>
+                          {entry.highlights.length > 0 && (
+                            <p class="mt-1 font-mono text-[11px] text-[#16D9F7]/85 line-clamp-1">
+                              {entry.highlights.slice(0, 2).join(' · ')}
+                            </p>
+                          )}
                         </div>
                       </div>
 
@@ -279,33 +284,6 @@ const firstFolder = folders[0];
         </div>
       )
     }
-
-    <!-- Applied Research & Technical Methodologies Strip -->
-    {
-      researchList.length > 0 && (
-        <div class="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-3">
-          {researchList.map((item) => (
-            <div class="blueshift-surface blueshift-card-interactive rounded-xl p-5">
-              <div class="flex items-center gap-2 font-mono text-[11px] text-[#9DAAC4]">
-                <span class="text-[#16D9F7]">{item.category}</span>
-                <span aria-hidden="true">·</span>
-                <span class="tabular-nums">
-                  {item.yearEnd && item.yearEnd !== item.yearStart
-                    ? `${item.yearStart}–${item.yearEnd}`
-                    : item.yearStart}
-                </span>
-              </div>
-              <h3 class="mt-2 font-display text-base font-bold text-[#F5F7FF]">
-                {item.title}
-              </h3>
-              <p class="mt-2 text-xs leading-relaxed text-[#9DAAC4]">
-                {item.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      )
-    }
   </div>
 
   <div aria-hidden="true" class="blueshift-divider mt-20 sm:mt-24" />
@@ -351,10 +329,12 @@ const firstFolder = folders[0];
     yearFiltersEl.innerHTML = '';
     if (years.length <= 2) {
       yearFiltersEl.classList.add('hidden');
+      yearFiltersEl.classList.remove('flex');
       return;
     }
 
     yearFiltersEl.classList.remove('hidden');
+    yearFiltersEl.classList.add('flex');
     years.forEach((yr) => {
       const btn = document.createElement('button');
       btn.type = 'button';

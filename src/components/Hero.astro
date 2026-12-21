@@ -127,7 +127,7 @@ const marqueeItems =
     <div class="relative z-10 mt-12 flex flex-col justify-between gap-6 sm:mt-16 md:flex-row md:items-end">
       <div class="max-w-lg">
         <p class="hero-cine-up cine-d-1230 font-mono text-[11px] tracking-wider text-[#16D9F7]">
-          {profile.displayName.toUpperCase()} · {profile.affiliation.primaryOrganization.toUpperCase()}
+          AFILIASI · {profile.affiliation.primaryOrganization.toUpperCase()}
         </p>
         <p class="hero-cine-up cine-d-1320 mt-2 text-sm leading-relaxed text-[#9DAAC4]">
           <strong class="font-semibold text-[#F5F7FF]">{profile.displayName}</strong> — {profile.shortStatement}
@@ -161,19 +161,19 @@ const marqueeItems =
       </div>
 
       <!-- Mobile Translucent Crystal Object Preview -->
-      <div class="hero-cine-visual cine-d-900 mx-auto aspect-square w-40 overflow-hidden rounded-2xl border border-[#263653] bg-[#030719]/90 p-2 md:hidden">
+      <div class="hero-cine-visual cine-d-900 mx-auto aspect-square w-36 overflow-hidden mix-blend-screen [mask-image:radial-gradient(circle,black_45%,transparent_80%)] md:hidden">
         <img
           src="/images/profile/hero-glass-object.jpg"
           alt="Objek kristal kaca transparan 3D dengan cahaya biru"
           referrerpolicy="no-referrer"
-          class="h-full w-full rounded-xl object-cover mix-blend-lighten"
+          class="h-full w-full object-cover opacity-85"
         />
       </div>
     </div>
   </div>
 
   <!-- Bottom Horizontal Ticker + Scroll Indicator -->
-  <div class="hero-cine-up cine-d-1800 relative mt-14 border-t border-[#263653] bg-[#030719]/75 pt-3.5">
+  <div class="hero-cine-up cine-d-1800 relative mt-14 border-t border-[#263653] bg-[#030719]/75 py-3.5">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
       <div class="blueshift-marquee min-w-0 flex-1 overflow-hidden">
         <div class="blueshift-marquee-track items-center gap-6 font-mono text-[11px] tracking-wider text-[#9DAAC4]">

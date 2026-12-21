@@ -9,6 +9,7 @@ import {
   Layers,
   MonitorSmartphone,
   Network,
+  Sparkles,
   User,
   Video,
 } from '@lucide/astro';
@@ -165,6 +166,9 @@ const heroStats = [
                     {cluster.id === 'ecommerce-marketing' && <MonitorSmartphone class="h-5 w-5" aria-hidden="true" />}
                     {cluster.id === 'noc-support' && <Network class="h-5 w-5" aria-hidden="true" />}
                     {cluster.id === 'kolaborasi-sop' && <Handshake class="h-5 w-5" aria-hidden="true" />}
+                    {!['uiux-creative', 'video-ai-content', 'ecommerce-marketing', 'noc-support', 'kolaborasi-sop'].includes(cluster.id) && (
+                      <Sparkles class="h-5 w-5" aria-hidden="true" />
+                    )}
                   </button>
                 );
               })
@@ -332,7 +336,7 @@ const heroStats = [
       <!-- Drawer 2: Education & Verified PDF Certifications -->
       <div
         id="about-panel-education"
-        class="hidden mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12"
+        class="hidden mt-6 grid-cols-1 gap-6 lg:grid-cols-12"
       >
         <div class="space-y-3 lg:col-span-5">
           {
@@ -440,6 +444,7 @@ const heroStats = [
       });
       expPanel?.classList.toggle('hidden', target !== 'experience');
       eduPanel?.classList.toggle('hidden', target !== 'education');
+      eduPanel?.classList.toggle('grid', target === 'education');
     });
   });
 

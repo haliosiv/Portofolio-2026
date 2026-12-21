@@ -79,7 +79,7 @@ export interface ArchiveFolder {
 export function buildArchiveFolders(): ArchiveFolder[] {
   const uiuxEntries: ArchiveEntry[] = [
     ...projects
-      .filter((p) => p.category === 'UI/UX Design')
+      .filter((p) => p.category === 'UI/UX Design' || p.category === 'Website')
       .map((p) => ({
         id: p.id,
         title: p.title,
@@ -126,7 +126,8 @@ export function buildArchiveFolders(): ArchiveFolder[] {
       .filter(
         (p) =>
           p.category === 'Konten Video & AI Kreatif' ||
-          p.category === 'E-Commerce & Digital Marketing'
+          p.category === 'E-Commerce & Digital Marketing' ||
+          p.category === 'Social Media Management'
       )
       .map((p) => ({
         id: p.id,
