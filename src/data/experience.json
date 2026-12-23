@@ -1,5 +1,26 @@
 [
   {
+    "id": "exp-1798018891317",
+    "role": "Graphic Designer (Pre-Press & Layout)",
+    "organization": "CV Prima Print",
+    "category": "Desain & Teknis",
+    "startDate": "Oktober 2026",
+    "endDate": "Sekarang",
+    "isCurrent": true,
+    "location": "Banyuwangi, Jawa Timur",
+    "divisions": [
+      {
+        "title": "Pre-Press",
+        "items": [
+          "Pengembangan Desain & Interpretasi Brief: Menerima, menganalisis, dan menerjemahkan creative brief dari pelanggan menjadi materi visual cetak yang estetik, proporsional, dan sesuai dengan identitas produk yang diinginkan.",
+          "Standardisasi Teknis Pra-Cetak (Pre-Press & Pre-Flight): Memeriksa dan memproses berkas digital dari pelanggan guna memastikan kelayakan cetak, mencakup konversi profil warna (RGB ke CMYK), pengaturan resolusi minimum (300 DPI), penyesuaian area bleed, margin potong, crop marks, serta penataan tata letak (imposition/nesting) untuk memaksimalkan efisiensi bahan.",
+          "Manajemen Revisi & Proofing: Mengakomodasi proses revisi desain secara komunikatif dan menerbitkan sampel digital proof guna memperoleh persetujuan akhir (final approval) dari klien sebelum berkas masuk ke jalur produksi massal.",
+          "Pencapaian KPI & Kontrol Kualitas: Konsisten mencapai target KPI harian/bulanan perusahaan, menjaga kecepatan waktu penyelesaian berkas (turnaround time), serta meminimalkan risiko kesalahan cetak (zero-error output) guna menekan biaya limbah bahan produksi."
+        ]
+      }
+    ]
+  },
+  {
     "id": "tan-internusa-2025",
     "role": "E-Commerce Specialist, Creative Designer & UI/UX",
     "organization": "PT. Teknologi Agung Nusantara (Internusa Group)",
